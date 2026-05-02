@@ -62,14 +62,20 @@ const N = BASE_CARDS.length
 const REPEATS = 9
 const CARDS = Array.from({ length: N * REPEATS }, (_, i) => BASE_CARDS[i % N])
 const ANGLE_STEP = 28
-const TRANSFORM_RADIUS = 2000
 const FULL_LOOP = N * ANGLE_STEP
 const CENTRE_REPEAT = Math.floor(REPEATS / 2)
 const INITIAL_ROTATION = -(CENTRE_REPEAT * N) * ANGLE_STEP
 
+// Responsive card sizes
+const CARD_CONFIG = {
+  desktop: { width: 500, height: 700, radius: 2000 },
+  mobile: { width: 260, height: 380, radius: 1100 },
+}
+
 export default function ToolkitSection() {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
   const [activeTab, setActiveTab] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
 
   const drag = useRef({
     isDragging: false,
@@ -80,6 +86,11 @@ export default function ToolkitSection() {
   })
 
   useGSAP(() => {
+    // Check mobile on mount
+    const checkMobile = () => setIsMobile(window.innerWidth < 640)
+    checkMobile()
+    window.addEventListener("resize", checkMobile)
+
     const update = () => {
       drag.current.currentRotation +=
         (drag.current.targetRotation - drag.current.currentRotation) * 0.08
@@ -99,6 +110,9 @@ export default function ToolkitSection() {
       const closestIndex = ((-Math.round(rot / ANGLE_STEP)) % N + N) % N
       setActiveTab(closestIndex)
 
+      const mobile = window.innerWidth < 640
+      const TRANSFORM_RADIUS = mobile ? CARD_CONFIG.mobile.radius : CARD_CONFIG.desktop.radius
+
       cardsRef.current.forEach((card, i) => {
         if (!card) return
         const angle = i * ANGLE_STEP + rot
@@ -115,7 +129,10 @@ export default function ToolkitSection() {
     }
 
     gsap.ticker.add(update)
-    return () => gsap.ticker.remove(update)
+    return () => {
+      gsap.ticker.remove(update)
+      window.removeEventListener("resize", checkMobile)
+    }
   }, [])
 
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -145,26 +162,29 @@ export default function ToolkitSection() {
     drag.current.targetRotation = rot - delta * ANGLE_STEP
   }
 
+  const cardW = isMobile ? CARD_CONFIG.mobile.width : CARD_CONFIG.desktop.width
+  const cardH = isMobile ? CARD_CONFIG.mobile.height : CARD_CONFIG.desktop.height
+
   return (
-    <section id="toolkit" className="relative w-full pt-24 pb-56 overflow-hidden flex flex-col items-center select-none scroll-mt-32">
+    <section id="toolkit" className="relative w-full pt-16 sm:pt-24 pb-32 sm:pb-56 overflow-hidden flex flex-col items-center select-none scroll-mt-32">
 
       {/* Headings */}
-      <div className="text-center px-6 z-20">
-        <h2 className="text-[11vw] md:text-[76px] leading-[0.92] tracking-tighter font-normal text-[#1a1a1a]">
+      <div className="text-center px-4 sm:px-6 z-20">
+        <h2 className="text-[9vw] sm:text-[9vw] md:text-[76px] leading-[0.92] tracking-tighter font-normal text-[#1a1a1a]">
           A growing system for<br className="hidden md:block" /> modern businesses
         </h2>
-        <p className="mt-6 text-[17px] md:text-[19px] text-[#1a1a1a]/60 font-normal tracking-tight">
+        <p className="mt-4 sm:mt-6 text-[15px] sm:text-[17px] md:text-[19px] text-[#1a1a1a]/60 font-normal tracking-tight">
           Built to develop, automate, scale and grow.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mt-6 z-20 px-4">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-4 sm:mt-6 z-20 px-4">
         {TABS.map((tab, i) => (
           <button
             key={i}
             onClick={() => handleTabClick(i)}
-            className={`px-5 py-2 rounded-full text-[13px] font-normal transition-all duration-200 ${
+            className={`px-3 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[13px] font-normal transition-all duration-200 ${
               activeTab === i
                 ? "bg-[#1a1a1a] text-white"
                 : "bg-black/[0.06] text-[#1a1a1a] hover:bg-black/10"
@@ -181,14 +201,15 @@ export default function ToolkitSection() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        className="relative w-full h-[760px] mt-16 touch-none flex justify-center cursor-grab active:cursor-grabbing"
+        className="relative w-full mt-10 sm:mt-16 touch-none flex justify-center cursor-grab active:cursor-grabbing"
+        style={{ height: isMobile ? 420 : 760 }}
       >
         {/* Dashed arc guide */}
         <div
           className="absolute border border-dashed border-black/[0.12] rounded-full pointer-events-none"
           style={{
-            width: `${TRANSFORM_RADIUS * 2}px`,
-            height: `${TRANSFORM_RADIUS * 2}px`,
+            width: `${(isMobile ? CARD_CONFIG.mobile.radius : CARD_CONFIG.desktop.radius) * 2}px`,
+            height: `${(isMobile ? CARD_CONFIG.mobile.radius : CARD_CONFIG.desktop.radius) * 2}px`,
             top: 0,
             left: "50%",
             transform: "translateX(-50%)",
@@ -199,24 +220,29 @@ export default function ToolkitSection() {
           <div
             key={i}
             ref={(el) => { cardsRef.current[i] = el }}
-            style={{ backgroundColor: card.bgColor, color: card.textColor }}
-            className="absolute top-0 w-[500px] h-[700px] rounded-[32px] flex flex-col items-center text-center shadow-2xl overflow-hidden"
+            style={{ 
+              backgroundColor: card.bgColor, 
+              color: card.textColor,
+              width: cardW,
+              height: cardH,
+            }}
+            className="absolute top-0 rounded-[24px] sm:rounded-[32px] flex flex-col items-center text-center shadow-2xl overflow-hidden"
           >
 
             {/* icon */}
-            <div className="text-[50px] mb-2 mt-12">✳</div>
+            <div className="text-[30px] sm:text-[50px] mb-1 sm:mb-2 mt-6 sm:mt-12">✳</div>
 
             {/* Title */}
             <h3
-              className="font-semibold leading-tight px-6 flex-shrink-0"
-              style={{ fontSize: card.title.length > 10 ? "36px" : "52px" }}
+              className="font-semibold leading-tight px-4 sm:px-6 flex-shrink-0"
+              style={{ fontSize: card.title.length > 10 ? (isMobile ? "20px" : "36px") : (isMobile ? "28px" : "52px") }}
             >
               {card.title}
             </h3>
 
             {/* Desc */}
             <p
-              className="text-[14px] mt-3 px-8 leading-relaxed flex-shrink-0"
+              className="text-[11px] sm:text-[14px] mt-2 sm:mt-3 px-4 sm:px-8 leading-relaxed flex-shrink-0"
               style={{ opacity: card.textColor === "#ffffff" ? 0.65 : 0.6 }}
             >
               {card.desc}
@@ -225,10 +251,10 @@ export default function ToolkitSection() {
             {/* Bottom image panel */}
             <div
               className="w-full flex-shrink-0"
-              style={{ height: "350px", marginTop: "60px" }}
+              style={{ height: isMobile ? 160 : 350, marginTop: isMobile ? 20 : 60 }}
             >
               <div
-                className="mx-4 h-full rounded-[20px] overflow-hidden"
+                className="mx-2 sm:mx-4 h-full rounded-[14px] sm:rounded-[20px] overflow-hidden"
                 style={{
                   backgroundColor: card.textColor === "#ffffff" ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
                 }}
