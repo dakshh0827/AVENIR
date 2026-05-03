@@ -190,7 +190,7 @@ export default function UpdatesSection() {
           </svg>
 
           {/* Image */}
-          <div className="absolute bottom-[30px] left-1/2 -translate-x-1/2 w-[90%] h-[70%] z-10">
+          <div className="absolute top-[190px] left-1/2 -translate-x-1/2 w-[90%] h-[70%] z-10">
             <img 
               src="/us/us.jpeg"
               alt="Team"
