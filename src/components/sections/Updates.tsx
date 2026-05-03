@@ -76,8 +76,8 @@ export default function UpdatesSection() {
           </svg>
 
           {/* Image */}
-          <div className="absolute bottom-[100px] left-1/2 -translate-x-1/2 w-[80%] h-[55%] z-10">
-            <img src="/engineers/engineers.png" alt="Team" className="w-full h-full object-contain object-bottom" />
+          <div className="absolute bottom-[40px] left-1/2 -translate-x-1/2 w-[80%] h-[55%] z-10">
+            <img src="/us/us.jpeg" alt="Team" className="w-full h-full object-contain object-bottom" />
           </div>
 
           <div className="relative z-20 flex justify-center">
@@ -190,9 +190,9 @@ export default function UpdatesSection() {
           </svg>
 
           {/* Image */}
-          <div className="absolute bottom-[150px] left-1/2 -translate-x-1/2 w-[90%] h-[70%] z-10">
+          <div className="absolute bottom-[30px] left-1/2 -translate-x-1/2 w-[90%] h-[70%] z-10">
             <img 
-              src="/engineers/engineers.png"
+              src="/us/us.jpeg"
               alt="Team"
               className="w-full h-full object-contain object-bottom"
             />

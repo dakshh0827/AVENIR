@@ -191,7 +191,7 @@ export default function Navbar() {
         className="relative z-10 -mt-4 w-full bg-[#a1ff62] text-black text-[9px] sm:text-[10px] font-bold tracking-widest py-1.5 rounded-b-xl pt-5 overflow-hidden whitespace-nowrap uppercase pointer-events-none"
       >
         <div className="animate-marquee inline-block">
-          TION COURSE &nbsp; * &nbsp; NEW: PAGE TRANSITION COURSE &nbsp; * &nbsp; NEW: PAGE TRANSITION COURSE &nbsp; * &nbsp;
+          SEE FUTURE &nbsp; • &nbsp; DESIRE TO SEE FUTURE &nbsp; • &nbsp; DERIRE TO SEE FUTURE &nbsp; • &nbsp;
         </div>
       </motion.div>
 

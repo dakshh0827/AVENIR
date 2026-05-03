@@ -1,6 +1,14 @@
 "use client"
 
 export default function PricingSection() {
+
+  // ✅ Gmail redirect handler
+  const handleMailClick = (subject: string) => {
+    const email = "avenirsoftwares@gmail.com"
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${encodeURIComponent(subject)}`
+    window.open(gmailUrl, "_blank")
+  }
+
   return (
     <section id="pricing" className="relative w-full bg-[#1c1c1c] pt-20 sm:pt-32 pb-28 sm:pb-40 px-4 sm:px-6 overflow-hidden flex flex-col items-center scroll-mt-32">
       
@@ -15,29 +23,6 @@ export default function PricingSection() {
       {/* HEADER */}
       <div className="relative flex flex-col items-center z-10 w-full max-w-[1000px]">
         
-        <div className="relative">
-          {/* Handwritten Annotation - repositioned for mobile */}
-          <div className="hidden sm:block absolute -top-12 -right-[370px] flex-col items-start rotate-[-4deg]">
-            <span 
-              className="text-[#a1ff62] text-[24px] leading-tight whitespace-nowrap"
-              style={{ fontFamily: "Brisa Pro, Arial, sans-serif" }}
-            >
-              Save 20% <br /> per user
-            </span>
-
-            <svg 
-              width="40" 
-              height="40" 
-              viewBox="0 0 50 50" 
-              className="text-[#a1ff62] -ml-6 mt-1 rotate-[-20deg]" 
-              fill="none"
-            >
-              <path d="M 35 5 Q 15 15 10 35" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-              <path d="M 5 25 L 10 35 L 18 30" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-
         {/* Mobile annotation */}
         <div className="flex sm:hidden items-center gap-2 mb-2 rotate-[-3deg] self-end mr-4">
           <span 
@@ -50,7 +35,7 @@ export default function PricingSection() {
 
         {/* Headings */}
         <h2 className="text-[9vw] sm:text-[10vw] md:text-[72px] font-normal tracking-tighter text-white mt-6 sm:mt-12 leading-none text-center">
-          Pricing for Individuals
+          Pricing for Businesses
         </h2>
 
         <p className="text-[16px] sm:text-[18px] md:text-[20px] text-white/80 font-normal mt-4 sm:mt-6 text-center tracking-tight">
@@ -71,21 +56,25 @@ export default function PricingSection() {
           </div>
           
           <h3 className="text-[44px] sm:text-[56px] md:text-[68px] font-normal tracking-tighter mt-4 sm:mt-6 leading-none">
-            Website
+            Premium Website
           </h3>
           
           <div className="flex flex-col xl:flex-row xl:items-baseline justify-between mt-4 sm:mt-6 gap-4">
             <div className="flex items-baseline gap-2">
-              <span className="text-[30px] sm:text-[36px] md:text-[44px] font-normal">$499</span>
+              <span className="text-[30px] sm:text-[36px] md:text-[44px] font-normal">$1200</span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-[#1a1a1a]/60">VARIES</span>
             </div>
           </div>
 
           <p className="mt-6 sm:mt-8 text-[16px] sm:text-[18px] font-normal text-[#1a1a1a]/80 max-w-[500px]">
-            Ideal for businesses looking to build a high-performance website designed to convert and scale.
+            Custom-designed websites built to convert visitors into paying clients.
           </p>
 
-          <button className="mt-8 sm:mt-10 w-full bg-[#7B5CFF] text-white py-3.5 sm:py-4 rounded-xl font-normal text-[15px] sm:text-[16px] hover:scale-[1.02]">
+          {/* ✅ BUTTON FIX */}
+          <button 
+            onClick={() => handleMailClick("Website Inquiry")}
+            className="mt-8 sm:mt-10 w-full bg-[#7B5CFF] text-white py-3.5 sm:py-4 rounded-xl font-normal text-[15px] sm:text-[16px] hover:scale-[1.02]"
+          >
             Build your first website
           </button>
 
@@ -93,7 +82,11 @@ export default function PricingSection() {
             <span className="text-[16px] sm:text-[18px] font-normal">What you get:</span>
             <div className="flex items-center gap-3 font-normal text-[14px] sm:text-[16px]">
               <span className="bg-[#7B5CFF] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">01</span>
-              <span>High-performance website built for growth</span>
+              <span>Custom design, no templates</span><br/>
+              <span className="bg-[#7B5CFF] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">02</span>
+              <span>Mobile responsive + fast loading</span><br/>
+              <span className="bg-[#7B5CFF] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">03</span>
+              <span>Lead capture integration</span>
             </div>
           </div>
 
@@ -119,19 +112,23 @@ export default function PricingSection() {
           </div>
           
           <h3 className="text-[44px] sm:text-[56px] md:text-[68px] font-normal tracking-tighter mt-2 pr-[160px] sm:pr-[220px]">
-            Others
+            Automations
           </h3>
           
           <div className="flex items-baseline gap-2 mt-4 pr-[160px] sm:pr-[220px]">
-            <span className="text-[30px] sm:text-[36px] md:text-[44px] font-normal">$99</span>
+            <span className="text-[30px] sm:text-[36px] md:text-[44px] font-normal">$800</span>
             <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-bold text-white/70">VARIES</span>
           </div>
 
           <p className="mt-4 sm:mt-6 text-[16px] sm:text-[18px] font-normal text-white/90 max-w-[500px]">
-            Custom solutions including automation, bots, and systems tailored to your business needs.
+            Automated lead generation and follow-up systems that work while you sleep.
           </p>
 
-          <button className="mt-8 sm:mt-10 w-full bg-[#1a1a1a] text-white py-3.5 sm:py-4 rounded-xl font-normal text-[15px] sm:text-[16px] hover:scale-[1.02]">
+          {/* ✅ BUTTON FIX */}
+          <button 
+            onClick={() => handleMailClick("Custom Service Inquiry")}
+            className="mt-8 sm:mt-10 w-full bg-[#1a1a1a] text-white py-3.5 sm:py-4 rounded-xl font-normal text-[15px] sm:text-[16px] hover:scale-[1.02]"
+          >
             Get your first service
           </button>
 
@@ -139,7 +136,11 @@ export default function PricingSection() {
             <span className="text-[16px] sm:text-[18px] font-normal">What you get:</span>
             <div className="flex items-center gap-3 font-normal text-[14px] sm:text-[16px]">
               <span className="bg-[#1a1a1a] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">01</span>
-              <span>Custom-built systems, bots, and automation</span>
+              <span>WhatsApp / Telegram bot</span>
+              <span className="bg-[#1a1a1a] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">02</span>
+              <span>Lead qualification automation</span>
+              <span className="bg-[#1a1a1a] text-white px-2 py-0.5 rounded-md text-[12px] sm:text-[13px] font-bold">03</span>
+              <span>CRM integration</span>
             </div>
           </div>
 
